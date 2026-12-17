@@ -106,8 +106,77 @@ body {
   white-space: nowrap;
 }
 
+.more-menu {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.three-dots-btn {
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: bold;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 4px;
+  line-height: 1;
+}
+
+.three-dots-btn:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+.more-dropdown {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: 100%;
+  margin-top: 8px;
+  background-color: #ffffff;
+  min-width: 180px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  border-radius: 4px;
+  z-index: 1000;
+  overflow: hidden;
+}
+
+.more-dropdown div {
+  color: #212121;
+  padding: 12px 16px;
+  font-size: 14px;
+  cursor: pointer;
+  border-bottom: 1px solid #f0f0f0;
+  text-align: left;
+  transition: background-color 0.2s ease;
+}
+
+.more-dropdown div:last-child {
+  border-bottom: none;
+}
+
+.more-dropdown div:hover {
+  background-color: #f5f7fa;
+}
+
+.more-dropdown .signout-item {
+  color: #d32f2f;
+  font-weight: 600;
+  border-top: 1px solid #e0e0e0;
+}
+
+.more-dropdown .signout-item:hover {
+  background-color: #ffebee;
+}
+
+.more-menu:hover .more-dropdown {
+  display: block;
+}
+
+
 .category-strip {
-  background: white;
+  background-color: #f6e9d5;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
   padding: 12px 16px;
   position: relative;
@@ -130,6 +199,7 @@ body {
 }
 
 .cat-icon {
+  background: rgb(247, 241, 241);
   width: 54px;
   height: 54px;
   object-fit: contain;

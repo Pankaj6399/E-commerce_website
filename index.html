@@ -1,46 +1,65 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Flipzone</title>
-    <link rel="stylesheet" href="style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flipzone</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
+
 <body>
-    <header class="navbar">
-        <div class="nav-container">
-            <div class="logo">
-                <span class="logo-title">Flipzone</span>
-                <span class="logo-sub">Explore<span> Plus</span></span>
-            </div>
+  <header class="navbar">
+    <div class="nav-container">
+      <div class="logo">
+        <span class="logo-title">Flipzone</span>
+        <span class="logo-sub">Explore<span> Plus</span></span>
+      </div>
 
-            <div class="search-box">
-                <input type="text" id="searchInput" placeholder="Search here.............">
-                <button id="searchBtn">🔍</button>
-            </div>
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search here.............">
+        <button id="searchBtn">🔍</button>
+      </div>
 
-            <div class="nav-actions">
-                <button class="login-btn" id="loginOpenBtn">Login</button>
-                <button class="nav-link hide-mobile" onclick="alert('Seller Portal')">Seller</button>
-                <button class="nav-link hide-mobile" onclick="alert('24x7 Customer Care')">Contact</button>
-                <button class="nav-link" id="openCartBtn">🛒Cart (<span id="cartCount">0</span>)</button>
+      <div class="nav-actions">
+        <button class="login-btn" id="loginOpenBtn">Login</button>
+        <button class="nav-link hide-mobile" onclick="alert('Seller Portal')">Seller</button>
+        <button class="nav-link hide-mobile" onclick="alert('24x7 Customer Care')">Contact</button>
+        <button class="nav-link" id="openCartBtn">🛒Cart (<span id="cartCount">0</span>)</button>
 
-            </div>
+        
+        <div class="more-menu">
+          <button class="three-dots-btn" aria-label="More options">&#8942;</button>
+          <div class="more-dropdown">
+            <div onclick="alert('My Profile')">👤 Profile</div>
+            <div onclick="alert('My Orders')">📦 Orders</div>
+            <div class="signout-item" onclick="handleSignOut()">🚪 Sign Out</div>
+          </div>
         </div>
-    </header>
+
+      </div>
+
+    </div>
+  </header>
 
   <section class="category-strip">
     <div class="category-container" id="categoryStrip">
       <div class="cat-item" data-cat="Grocery">
-        <img class="cat-icon" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQHhRGRsMnkGfAa1XlzI_QiOQQXYk0seFu3k64f4M0czQ&s=10" alt="Grocery" />
+        <img class="cat-icon"
+          src="https://cdn-icons-png.flaticon.com/128/420/420240.png"
+          alt="Grocery" />
         <span class="cat-label">Grocery</span>
       </div>
       <div class="cat-item" data-cat="Mobiles">
-        <img class="cat-icon" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRa6jaxNQVcrJM7pcA4pLe-kMJZtN-oaPVJXhsyAe96Jg&s=10" alt="Mobiles" />
+        <img class="cat-icon"
+          src="https://cdn-icons-png.flaticon.com/128/3415/3415074.png"
+          alt="Mobiles" />
         <span class="cat-label">Mobiles</span>
       </div>
       <div class="cat-item" data-cat="Fashion">
-        <img class="cat-icon" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcShhWm5YIqVfUXLzIfJomO3cXRQTl14_1ae9BJd0G09Vg&s" alt="Fashion" />
+        <img class="cat-icon"
+          src="https://cdn-icons-png.flaticon.com/128/1124/1124043.png"
+          alt="Fashion" />
         <span class="cat-label">Fashion ⌄</span>
         <div class="dropdown-menu">
           <div onclick="event.stopPropagation(); filterKeyword('Shirt')">Men's Top Wear</div>
@@ -48,7 +67,9 @@
         </div>
       </div>
       <div class="cat-item" data-cat="Electronics">
-        <img class="cat-icon" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRQCYEWPXfW0BOqMXljhqkg5Cn8nmNUCr-2hdAC2DFXqw&s=10" alt="Electronics" />
+        <img class="cat-icon"
+          src="https://cdn-icons-png.flaticon.com/128/2777/2777142.png"
+          alt="Electronics" />
         <span class="cat-label">Electronics ⌄</span>
         <div class="dropdown-menu">
           <div onclick="event.stopPropagation(); filterKeyword('Smart')">Smart Watches</div>
@@ -57,36 +78,50 @@
         </div>
       </div>
       <div class="cat-item" data-cat="Home">
-        <img class="cat-icon" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQkNNdiNZOf7iAERVAu_aTnzD6vImL6MTrkBUbpboASJw&s=10" alt="Home" />
+        <img class="cat-icon"
+          src="https://cdn-icons-png.flaticon.com/128/9215/9215678.png"
+          alt="Home" />
         <span class="cat-label">Home & Furniture</span>
       </div>
       <div class="cat-item" data-cat="Appliances">
-        <img class="cat-icon" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRNVzJm6cVM0NxbhGm26mFqyNehs0-Qx55S6MiWQ470lg&s=10" alt="Appliances" />
+        <img class="cat-icon"
+          src="https://cdn-icons-png.flaticon.com/128/9886/9886573.png"
+          alt="Appliances" />
         <span class="cat-label">Appliances</span>
       </div>
       <div class="cat-item" data-cat="Travel">
-        <img class="cat-icon" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTd7p6-TYy5WXx7RB4F58Z5DRspd3hCoYW_IGw3aYG6-A&s=10" alt="Travel" />
+        <img class="cat-icon"
+          src="https://cdn-icons-png.flaticon.com/128/7894/7894141.png"
+          alt="Travel" />
         <span class="cat-label">Travel</span>
       </div>
       <div class="cat-item active" data-cat="All">
-        <img class="cat-icon" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTmnA7ikbL19AOpC713YqFNApA3B8w5bNsMxuEH8U6fPw&s=10" alt="Top Offers" />
+        <img class="cat-icon"
+          src="https://cdn-icons-png.flaticon.com/128/3258/3258497.png"
+          alt="Top Offers" />
         <span class="cat-label">Top Offers</span>
       </div>
       <div class="cat-item" data-cat="Beauty">
-        <img class="cat-icon" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTiSxGbU1vvmAcQrmW6Oub8hWpf8o0obOKzMh9Q6azDtg&s=10" alt="Beauty" />
-        <span class="cat-label">Beauty & Toys</span>
+        <img class="cat-icon"
+          src="https://cdn-icons-png.flaticon.com/128/2008/2008522.png"
+          alt="Beauty" />
+        <span class="cat-label">Fitness</span>
       </div>
       <div class="cat-item" data-cat="Vehicles">
-        <img class="cat-icon" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTo3xQe1GbqKEOGot1mZtl1Te4ZfEKN4iBD0FPGUpobYg&s=10" alt="Two Wheelers" />
+        <img class="cat-icon"
+          src="https://cdn-icons-png.flaticon.com/128/16421/16421693.png"
+          alt="Two Wheelers" />
         <span class="cat-label">Two Wheelers</span>
       </div>
     </div>
-    </section>
-    <main class="main-wrapper">
-      <section class="hero-carousel">
+  </section>
+  <main class="main-wrapper">
+    <section class="hero-carousel">
       <button class="hero-arrow hero-prev" onclick="changeSlide(-1)">‹</button>
       <div class="hero-slide slide-dark active">
-        <img class="hero-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6nwGQXfJPwFLTK5NQqMWAfNEZICWKg3FJjwxkr46n_A&s" alt="Infinix Note 30" />
+        <img class="hero-img"
+          src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6nwGQXfJPwFLTK5NQqMWAfNEZICWKg3FJjwxkr46n_A&s"
+          alt="Infinix Note 30" />
         <div class="hero-info">
           <h3>Infinix | Flipkart Unique</h3>
           <h1>Infinix Note 30 5G — Just ₹14,999*</h1>
@@ -95,7 +130,9 @@
         </div>
       </div>
       <div class="hero-slide slide-blue">
-        <img class="hero-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQsnGfsCzJvpEkYxMwHQZt_74nwiQNyLqamf80X3casFg&s" alt="Laptops" />
+        <img class="hero-img"
+          src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQsnGfsCzJvpEkYxMwHQZt_74nwiQNyLqamf80X3casFg&s"
+          alt="Laptops" />
         <div class="hero-info">
           <h3>Super Saver Electronics Days</h3>
           <h1>Best-Selling Laptops Up to 45% Off</h1>
@@ -104,8 +141,8 @@
         </div>
       </div>
       <button class="hero-arrow hero-next" onclick="changeSlide(1)">›</button>
-      </section>
-      <section class="deals-container">
+    </section>
+    <section class="deals-container">
       <div class="deals-left-box">
         <div>
           <h2 id="dealsHeading">Deals of the Day</h2>
@@ -121,7 +158,9 @@
           <div class="ad-brand">IndiGo ✈️</div>
           <p class="ad-sub">Fly Non-Stop Across India</p>
         </div>
-        <img class="ad-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQZnsbDsIEiqMED8VeoEYJvuAPo-TzCr7Nztfd-6IKJ4Q&s=10" alt="IndiGo" />
+        <img class="ad-img"
+          src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQZnsbDsIEiqMED8VeoEYJvuAPo-TzCr7Nztfd-6IKJ4Q&s=10"
+          alt="IndiGo" />
         <div class="ad-cta">BOOK NOW + FLAT 15% OFF</div>
       </div>
     </section>
@@ -132,27 +171,32 @@
           <h4>Create Your Own Space</h4>
           <p class="promo-offer">Furniture From ₹1,490</p>
         </div>
-        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQkNNdiNZOf7iAERVAu_aTnzD6vImL6MTrkBUbpboASJw&s=10" alt="Furniture" />
+        <img
+          src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQkNNdiNZOf7iAERVAu_aTnzD6vImL6MTrkBUbpboASJw&s=10"
+          alt="Furniture" />
       </div>
       <div class="promo-banner" onclick="filterCategory('Appliances')">
         <div>
           <h4>Top Deals on Appliances</h4>
           <p class="promo-offer">Up to ₹5,000 Off on Exchange</p>
         </div>
-        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRNVzJm6cVM0NxbhGm26mFqyNehs0-Qx55S6MiWQ470lg&s=10" alt="Appliances" />
+        <img
+          src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRNVzJm6cVM0NxbhGm26mFqyNehs0-Qx55S6MiWQ470lg&s=10"
+          alt="Appliances" />
       </div>
       <div class="promo-banner" onclick="filterCategory('Fashion')">
         <div>
           <h4>Season's Best Fashion</h4>
           <p class="promo-offer">Min. 50-70% Off Top Brands</p>
         </div>
-        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcShhWm5YIqVfUXLzIfJomO3cXRQTl14_1ae9BJd0G09Vg&s" alt="Fashion" />
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcShhWm5YIqVfUXLzIfJomO3cXRQTl14_1ae9BJd0G09Vg&s"
+          alt="Fashion" />
       </div>
     </section>
 
-    </main>
+  </main>
 
-    <div class="overlay cart-overlay" id="cartOverlay">
+  <div class="overlay cart-overlay" id="cartOverlay">
     <div class="cart-drawer">
       <div class="cart-header">
         <h3>My Cart</h3>
@@ -180,14 +224,14 @@
       </div>
       <div class="login-right">
         <button class="close-login-btn" id="closeLoginBtn">✕</button>
-        <input type="text" id="loginUserInput" placeholder="Enter Email / Mobile number" required/>
-        <input type="password" placeholder="Enter Password" required/>
+        <input type="text" id="loginUserInput" placeholder="Enter Email / Mobile number" required />
+        <input type="password" placeholder="Enter Password" required />
         <button class="checkout-btn" onclick="handleLogin()">Login</button>
       </div>
     </div>
   </div>
 
-    <footer>
+  <footer>
     <div class="footer-grid">
       <div>
         <h4>About</h4>
@@ -220,4 +264,5 @@
   <script src="script1.js"></script>
 </body>
 </body>
+
 </html>

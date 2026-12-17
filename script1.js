@@ -142,11 +142,74 @@ function updateCart() {
     : "<p>Your cart is empty.</p>";
 }
 
+
+let currentUser = localStorage.getItem("flipzoneUser") || null;
+let myOrders = JSON.parse(localStorage.getItem("flipzoneOrders")) || [];
+
+if (currentUser) {
+  document.getElementById("loginOpenBtn").textContent = `Hi, ${currentUser.split("@")[0]}`;
+}
+
 function handleLogin() {
   const user = document.getElementById("loginUserInput").value.trim();
   if (!user) return alert("Please enter an email or mobile number.");
+
+  currentUser = user;
+  localStorage.setItem("flipzoneUser", currentUser);
+
   document.getElementById("loginOpenBtn").textContent = `Hi, ${user.split("@")[0]}`;
   document.getElementById("loginOverlay").classList.remove("open");
+}
+
+const threeDotsBtn = document.querySelector(".three-dots-btn");
+const moreDropdown = document.querySelector(".more-dropdown");
+
+if (threeDotsBtn && moreDropdown) {
+  threeDotsBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    moreDropdown.style.display =
+      moreDropdown.style.display === "block" ? "none" : "block";
+  });
+
+  document.addEventListener("click", () => {
+    moreDropdown.style.display = "none";
+  });
+}
+
+function openProfile() {
+  moreDropdown.style.display = "none";
+  if (!currentUser) {
+    alert("Please log in first to view your profile.");
+    document.getElementById("loginOverlay").classList.add("open");
+    return;
+  }
+  alert(`👤 Profile\nLogged in as: ${currentUser}\nTotal Orders: ${myOrders.length}`);
+}
+
+function openOrders() {
+  moreDropdown.style.display = "none";
+  if (!currentUser) {
+    alert("Please log in first to view your orders.");
+    document.getElementById("loginOverlay").classList.add("open");
+    return;
+  }
+  if (myOrders.length === 0) {
+    alert("📦 My Orders\nYou haven't placed any orders yet!");
+  } else {
+    const orderSummary = myOrders
+      .map((o, idx) => `${idx + 1}. ${o.items} — ₹${o.total} (${o.date})`)
+      .join("\n");
+    alert(`📦 My Orders:\n\n${orderSummary}`);
+  }
+}
+
+function handleSignOut() {
+  moreDropdown.style.display = "none";
+  currentUser = null;
+  localStorage.removeItem("flipzoneUser");
+  document.getElementById("loginOpenBtn").textContent = "Login";
+  document.getElementById("loginUserInput").value = "";
+  alert("You have been signed out.");
 }
 
 
@@ -157,6 +220,16 @@ document.getElementById("closeLoginBtn").onclick = () => document.getElementById
 
 document.getElementById("checkoutBtn").onclick = () => {
   if (!cart.length) return alert("Your cart is empty!");
+
+  const itemNames = cart.map((i) => `${i.name} (x${i.qty})`).join(", ");
+  const totalAmount = cart.reduce((s, i) => s + i.price * i.qty, 0).toLocaleString("en-IN");
+  myOrders.push({
+    items: itemNames,
+    total: totalAmount,
+    date: new Date().toLocaleDateString("en-IN")
+  });
+  localStorage.setItem("flipzoneOrders", JSON.stringify(myOrders));
+
   alert("Order placed successfully! Thank you for shopping.");
   cart = [];
   updateCart();
